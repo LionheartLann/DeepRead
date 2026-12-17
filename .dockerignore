@@ -1,0 +1,15 @@
+*
+!server/*.py
+!server/reading_answer.schema.json
+!modes/*.json
+!web/*.html
+!web/*.js
+!web/*.css
+!LICENSE
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/*.token
+**/*.sqlite3*
+**/provider.json
+**/.env*

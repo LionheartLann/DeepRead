@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": { "type": "string" },
+    "followups": { "type": "array", "minItems": 8, "maxItems": 8, "items": { "type": "string" } }
+  },
+  "required": ["answer", "followups"],
+  "additionalProperties": false
+}

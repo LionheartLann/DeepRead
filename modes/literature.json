@@ -1,0 +1,8 @@
+{
+  "en": "Literature",
+  "zh": "文学",
+  "prompt": {
+    "en": "Read closely. Choose a word, image or change of voice from the excerpt. Explain how it shapes what a reader can infer at this point. Offer another reading if the words support it. Avoid spoilers.",
+    "zh": "从选段里挑一个词、一个意象或一次叙述声音的变化，解释读到这里的读者能推知什么。若文字有依据，也给出另一种读法。不剧透。"
+  }
+}

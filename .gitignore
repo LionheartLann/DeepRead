@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.DS_Store
+/dist/
+.env
+.env.local
+.venv/
+admin.token
+chats.sqlite3*
+server.lock
+archive.json
+archive-*.json
+deepread-device.lua*
+/Books/
+/.obsidian/
+provider.json
+deepread-*.lua*
+My Clippings.txt
+*.key
+*.pem
+*.sqlite*
+/data/
+/notes/
+/node_modules/

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="referrer" content="no-referrer">
+  <title>DeepRead · Interactive demo</title>
+  <link rel="icon" href="./book.svg">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./story.js" defer></script>
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 2.5 3 6.2 7 .9-5 5 1.2 7-6.2-3.3-6.2 3.3L7 14.6l-5-5 7-.9z"/></symbol>
+      <symbol id="note" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H5V2zM14 2v6h6M9 12h7M9 16h5"/></symbol>
+      <symbol id="redo" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 2 8M4 4v6h6"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7M20 12H4"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q9.5 12 2 13q7.5.5 8 9 .5-8.5 8-9-7.5-1-8-10ZM19 2v6m-3-3h6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <a class="brand" href="https://github.com/LionheartLann/DeepRead" target="_blank" rel="noopener">
+      <img src="./book.svg" alt="" width="35" height="35">DeepRead
+    </a>
+    <div class="links">
+      <button id="language" type="button" lang="zh-CN">中文</button>
+      <a class="github" href="https://github.com/LionheartLann/DeepRead" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#star"/></svg><span data-key="github">Star on GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1><span data-key="lead">Turn every highlight into </span><em data-key="headline">a conversation.</em></h1>
+      <p data-key="subtitle">Try the KOReader reading companion with a sample book and scripted answers.</p>
+    </section>
+
+    <section class="spread" id="spread">
+      <div class="cover" aria-hidden="true">
+        <div class="cover-title">
+          <div class="edition" data-key="edition">DeepRead editions</div>
+          <div class="book-title" data-key="book">Two Shores</div>
+          <div class="ornament">✦</div>
+        </div>
+      </div>
+      <div class="page" id="page">
+        <nav>
+          <span id="readLabel" class="label" data-key="excerpt">Book excerpt</span>
+          <button type="button" id="previous" hidden><svg aria-hidden="true"><use href="#back"/></svg><span data-key="back">Back</span></button>
+          <button type="button" id="markdown"><svg aria-hidden="true"><use href="#note"/></svg>Markdown</button>
+          <button type="button" id="reset" hidden><svg aria-hidden="true"><use href="#redo"/></svg><span data-key="reset">Restart</span></button>
+        </nav>
+        <article id="book">
+          <h2 tabindex="-1" data-key="chapter">The lighthouse</h2>
+          <p class="passage"><button type="button" id="highlight"><mark data-key="quote"></mark></button></p>
+          <p data-key="paragraph"></p>
+          <p data-key="ending"></p>
+          <button type="button" id="explain" class="primary">
+            <svg aria-hidden="true"><use href="#spark"/></svg><span data-key="explain">Explain this</span>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </article>
+        <article id="conversation" hidden>
+          <blockquote data-key="quote"></blockquote>
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="answer"></p>
+          <h3 class="label" data-key="follow">Ask a follow-up</h3>
+          <div id="choices"></div>
+        </article>
+        <article id="preview" hidden>
+          <h2 tabindex="-1" data-key="preview">Your Markdown</h2>
+          <pre id="text"></pre>
+          <label for="notes" class="label" data-key="notes">My notes</label>
+          <textarea id="notes" autocomplete="off" spellcheck="false" rows="3" maxlength="12000"></textarea>
+          <p class="hint" data-key="hint">Download to keep your notes. This demo forgets them when you close or reload the tab.</p>
+          <button type="button" class="primary" id="save"><svg aria-hidden="true"><use href="#download"/></svg><span data-key="save">Download .md</span></button>
+        </article>
+        <noscript>Enable JavaScript to try this demo. 请启用 JavaScript。</noscript>
+      </div>
+    </section>
+    <footer>
+      <span data-key="privacy">No sign-in. Everything stays in this tab.</span>
+      <a href="https://github.com/LionheartLann/DeepRead#quick-start" target="_blank" rel="noopener">
+        <span data-key="install">Set up DeepRead</span><svg aria-hidden="true"><use href="#next"/></svg>
+      </a>
+    </footer>
+  </main>
+</body>
+</html>

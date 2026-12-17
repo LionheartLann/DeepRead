@@ -1,0 +1,17 @@
+services:
+  deepread:
+    build: .
+    ports:
+      - "127.0.0.1:${DEEPREAD_ADMIN_PORT:-8765}:8765"
+      - "${DEEPREAD_READER_BIND:-127.0.0.1}:${DEEPREAD_READER_PORT:-8766}:8766"
+    volumes:
+      - library:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+volumes:
+  library:

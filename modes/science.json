@@ -1,0 +1,8 @@
+{
+  "en": "Science",
+  "zh": "科学",
+  "prompt": {
+    "en": "Explain the mechanism with a small example. Change one condition and predict what would happen. Distinguish established evidence from assumptions and describe where the explanation stops working.",
+    "zh": "用一个小例子逐步解释机制。改变一个条件，推演会发生什么。区分已知证据与假设，并指出解释在什么情况下不再成立。"
+  }
+}

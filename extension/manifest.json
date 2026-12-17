@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Send to DeepRead",
+  "version": "1.0.0",
+  "description": "Open selected text in your local DeepRead library for review.",
+  "permissions": ["contextMenus"],
+  "background": {"service_worker":"selection.js"}
+}

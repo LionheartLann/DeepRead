@@ -1,0 +1,21 @@
+name: Bug report
+description: Reproduce a problem with a sample passage
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use sample text only. Report security issues privately.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, server platform and provider type
+      description: Never include API keys, URLs or pairing codes.

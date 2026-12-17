@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f4">
+<meta name="referrer" content="no-referrer">
+<title>DeepRead</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/library.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="mast">
+  <a class="brand" href="#library"><i class="book-mark" aria-hidden="true"></i>DeepRead</a>
+  <nav id="navigation" hidden><a id="navLibrary" href="#library" data-zh="书房">Library</a><a id="navSettings" href="#settings" data-zh="设置">Settings</a></nav>
+  <button type="button" id="language" class="subtle">中文</button>
+</div></header>
+<p id="notice" class="notice" role="status" hidden></p>
+<main>
+  <section class="login box" id="login">
+    <span class="book-mark big" aria-hidden="true"></span>
+    <h1 data-zh="打开读书对话">Open your library</h1>
+    <p class="muted" data-zh="在主机上用 admin.token 登录。手机请使用设置里生成的八位配对码。">On your server, use the key in admin.token. On a phone, enter the eight-digit code from Settings.</p>
+    <form id="loginForm">
+      <label><span data-zh="管理凭证或配对码">Admin token or pairing code</span><input id="credential" type="password" autocomplete="off" required></label>
+      <button class="primary" data-zh="进入书房">Open library</button>
+    </form>
+  </section>
+  <section id="library" hidden>
+    <div class="page-title"><div><h1 data-zh="我的划线">Highlights</h1><p id="libraryCount" class="muted"></p></div>
+      <button class="primary" id="new" data-zh="＋ 新划线">+ New highlight</button></div>
+    <div class="layout" id="libraryLayout">
+      <aside id="sidebar"><div id="books"></div></aside>
+      <section class="reader" id="reader">
+        <form id="start" class="box" hidden>
+          <h2 data-zh="想读懂哪一段？">What caught your eye?</h2>
+          <p class="muted"><a href="#settings" data-zh="配置模型和设备">Set up a model and pair a device</a></p>
+          <details id="clippings"><summary data-zh="从 Kindle 导入 My Clippings.txt">Import Kindle My Clippings.txt</summary>
+            <p class="muted" data-zh="文件仅在浏览器内解析。选择一条划线并确认发送。">The file stays in this tab. Pick one highlight to review before sending.</p>
+            <input type="file" id="file" accept=".txt,text/plain" aria-label="My Clippings.txt">
+            <select id="choices" aria-label="Highlights" hidden></select>
+          </details>
+          <label><span data-zh="书名或来源（选填）">Book or source (optional)</span><input id="title" maxlength="480"></label>
+          <label><span data-zh="划线原文">Passage</span><textarea id="quote" maxlength="40000" rows="4" required></textarea></label>
+          <label><span data-zh="首问（留空则展开讲讲）">First question (leave blank for an explanation)</span><input id="first" maxlength="8000"></label>
+          <div class="columns"><label><span data-zh="回答语言">Answer in</span><select id="answerLang"><option value="en">English</option><option value="zh">中文</option></select></label>
+            <label><span data-zh="阅读模式">Reading mode</span><select id="mode"></select></label></div>
+          <button class="primary" id="begin" data-zh="展开讲讲">Explain this</button>
+          <p class="muted" data-zh="确认后，选段和问题将发送至你配置的模型。">This sends the passage and your question to your chosen model.</p>
+        </form>
+        <div id="reading"></div>
+        <form id="composer" hidden>
+          <label for="question" data-zh="继续追问">Ask a follow-up</label>
+          <p id="replyTo" class="muted"></p>
+          <textarea id="question" required rows="3" maxlength="4000"></textarea>
+          <button class="primary" id="send" data-zh="发送问题">Send question</button>
+        </form>
+      </section>
+    </div>
+  </section>
+  <section id="settings" class="settings" hidden>
+    <div class="page-title"><h1 data-zh="个人设置">Settings</h1><button type="button" id="logout" data-zh="退出书房">Sign out</button></div>
+    <p id="privileges" hidden data-zh="本设备可查看和续问。请在服务主机上管理模型或配对。">Use your server to pair devices or change the model.</p>
+    <div id="admin" hidden>
+      <section class="box"><h2 data-zh="问答模型">Answer model</h2><p id="engine" class="muted"></p>
+        <form id="modelForm">
+          <p class="muted" data-zh="切换后，追问会将原文和该分支的上下文发给新模型。">Switching models sends the passage and recent branch history to your new provider on the next follow-up.</p>
+          <label><span data-zh="提供方">Provider</span><select id="provider"><option value="codex">Codex CLI</option><option value="openrouter">OpenRouter · free models</option><option value="openai">OpenAI-compatible</option><option value="ollama">Ollama</option></select></label>
+          <div id="address"><label><span data-zh="接口地址">Base URL</span><input id="endpoint" type="url"></label>
+            <label><span data-zh="模型名称">Model ID</span><input id="model" maxlength="128"></label></div>
+          <label id="keyField"><span data-zh="API 密钥（本地模型可留空）">API key (optional for local models)</span><input type="password" id="key" autocomplete="off"></label>
+          <button class="primary" data-zh="保存设置">Save settings</button>
+        </form>
+        <p class="muted" data-zh="测试会用灯塔例句调用已保存的模型，可能产生费用，不保存到书房。">Testing sends a lighthouse example to the saved model. It may cost money and will stay out of your library.</p>
+        <button id="test" data-zh="测试已保存的模型">Test saved model</button> <output id="result"></output>
+      </section>
+      <section class="box"><h2 data-zh="设备配对">Pair a device</h2>
+        <p data-zh="在 KOReader 的 DeepRead 设置中输入阅读地址和配对码。手机可直接在浏览器打开该地址。请仅在可信 Wi-Fi 下使用明文 HTTP。">Enter the reader address and code in KOReader’s DeepRead settings, or open the address on your phone. Use HTTP only on trusted Wi-Fi.</p>
+        <p class="muted" id="urls"></p>
+        <button id="pair" type="button" data-zh="生成配对码">Create pairing code</button><output id="pairCode" aria-live="polite"></output>
+        <ul id="devices"></ul>
+      </section>
+      <section class="box"><h2 data-zh="笔记归档">Markdown archive</h2><p id="archiveState" role="status"></p></section>
+    </div>
+  </section>
+  <p class="source-link"><a href="https://github.com/LionheartLann/DeepRead/tree/v1.0.0" target="_blank" rel="noopener noreferrer" data-zh="DeepRead 1.0.0 源代码">DeepRead 1.0.0 source code</a></p>
+</main>
+</body></html>
